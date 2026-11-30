@@ -15,3 +15,6 @@ coverage/
 .DS_Store
 .idea/
 .vscode/
+
+# DB backups (contain personal data)
+backups/

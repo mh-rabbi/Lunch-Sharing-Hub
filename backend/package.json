@@ -23,7 +23,8 @@
     "db:deploy": "prisma migrate deploy",
     "db:seed": "prisma db seed",
     "db:studio": "prisma studio",
-    "db:reset": "prisma migrate reset"
+    "db:reset": "prisma migrate reset",
+    "db:backup": "./scripts/db-backup.sh"
   },
   "dependencies": {
     "@nestjs/common": "^11.0.1",
