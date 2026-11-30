@@ -12,7 +12,7 @@
 | Framework | Next.js App Router + TypeScript (latest stable, pinned at scaffold) |
 | Build/hosting | **Static export** (`output: 'export'`) → Cloudflare Pages (free) |
 | Styling | Tailwind CSS v4; design tokens as CSS variables in `globals.css` (`@theme`) |
-| Primitives | shadcn/ui **only** for `Dialog` (focus trap, Esc) and `Sonner` (toasts, aria-live). Everything else hand-built from tokens |
+| Primitives | `@radix-ui/react-dialog` (focus trap, Esc) and `sonner` (toasts, aria-live), used directly (no shadcn CLI). Everything else hand-built from tokens |
 | Server state | TanStack Query v5 (`refetchInterval` polling) |
 | Forms | React Hook Form + Zod |
 | Motion | GSAP + `@gsap/react` + ScrollTrigger, landing route only (dynamic import) |
@@ -71,10 +71,10 @@ frontend/
       admin/     EmployeeForm, EmployeePicker, DropZone, ImportPreview, ImportHistory, CancelBookingDialog, AuditTable
       landing/   Hero, ProblemStory, ConnectionDiagram, StepCards, FlowStrip, DashboardMock, LandingCalendar
     lib/
-      api/       client.ts, errors.ts, download.ts, endpoints.ts
+      api/       client.ts, errors.ts, download.ts
       auth/      token-store.ts, AuthProvider.tsx, useMe.ts, guards.tsx
       time.ts    validation.ts (Zod schemas)    query-keys.ts
-    hooks/       one file per resource (useTodayMeals, useDashboard, useShare, useBook, useCancelBooking, …)
+    hooks/       meals.ts, calendar.ts, admin.ts, public.ts (settings, counter), invalidate.ts
     types/api.ts copied from backend_api_reference.md §2
 ```
 
@@ -106,8 +106,8 @@ Each phase ends with: builds clean, lint passes, the phase's screens checked aga
 **Done:** tests pass; a test page can log in against the local backend and print `/auth/me`.
 
 ### Phase F2 — Design system (1 day)
-Build from prototype CSS, with each component checked visually on a temporary `/_kit` page (deleted at the end).
-- `Button` (primary/lime, forest, ghost, danger; `sm`; disabled 45%), `Badge` (available, booked, cancelled, neutral, with dot), `Input` + label + error, `PasswordInput` (Show/Hide button), `Card`, `StatTile`, `Skeleton`, `EmptyState`, `Modal` (shadcn Dialog restyled: glass card, forest scrim, blur), toast styling (bottom-centre forest pill, 2.6 s).
+Build from prototype CSS, with each component checked visually on a temporary `/dev-kit` page (deleted at the end).
+- `Button` (primary/lime, forest, ghost, danger; `sm`; disabled 45%), `Badge` (available, booked, cancelled, neutral, with dot), `Input` + label + error, `PasswordInput` (Show/Hide button), `Card`, `StatTile`, `Skeleton`, `EmptyState`, `Modal` (Radix Dialog: glass card, forest scrim, blur), toast styling (bottom-centre forest pill, 2.6 s).
 - **`MealTicket`**: props `owner`, `status`, `listedAt?`, `booker?`, `mine?`, `label?` ("Owner" / "Your meal" / "Collect for"), `action?`, `variant?: 'light'|'dark'`, plus a cancelled variant (red) for the day panel.
 - `Calendar` (month grid, dots, selected/today, prev/next with labels, `aria-label` with date + counts, legend) and `DataTable` (overflow-x wrapper, solid `--card` background for long tables) + `Pagination`.
 - `AppShell` + `Sidebar` (240px sticky forest; below 880px a wrapped top nav; "who" block + Sign out), `DeadlineBadge`, `Logo`.
@@ -164,7 +164,7 @@ Build from prototype CSS, with each component checked visually on a temporary `/
 - States sweep: skeletons on every query, empty-state sentences, the "Waking up the server…" banner when a request takes longer than 3 s (Render cold start), toasts reuse the button's verb.
 - A11y sweep: labels, focus return after modals, calendar labels, contrast of text on glass over the worst bloom, tap targets ≥ 40px.
 - Responsive sweep at 375 / 880 / 1280 / 1920. Admin tables scroll horizontally (no card-per-row in MVP).
-- Delete `/_kit`. Check that `Lsh@1234` and the demo IDs do not appear in the bundle (`grep` the `out/` folder).
+- Delete `/dev-kit`. Check that `Lsh@1234` and the demo IDs do not appear in the bundle (`grep` the `out/` folder).
 - Cloudflare Pages: build `npm run build`, output `out`, env `NEXT_PUBLIC_API_URL`; `public/_headers` (CSP-lite, `Referrer-Policy: no-referrer` on `/counter/*`, `X-Frame-Options: DENY`). Add the Pages URL to backend `CORS_ORIGIN`.
 - Write `frontend_deployment.md` (short) and update AGENTS.md.
 

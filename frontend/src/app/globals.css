@@ -28,6 +28,11 @@
   /* Tinted ticket text on dark glass */
   --orange-glow: #ffb27a;
   --green-glow: #7be3b2;
+  --red-glow: #ff9b9b;
+  /* Solid action fill (forest buttons, selected calendar day).
+     Same as --forest in light; lifted in dark so it stays visible. */
+  --action: #0f3b2c;
+  --action-hover: #165240;
   /* Text on dark surfaces */
   --on-dark: #f3f6ee;
   --on-dark-muted: #bcd3c5;
@@ -58,6 +63,12 @@
     --green-soft: #133a2a;
     --red-soft: #3b1a1a;
 
+    /* Not in the prototype: keep badge/ID text and actions readable on dark */
+    --orange-ink: #ffb27a;
+    --green-ink: #7be3b2;
+    --action: #1e6a50;
+    --action-hover: #237a5d;
+
     --glass: rgba(22, 60, 46, 0.5);
     --glass-border: rgba(255, 255, 255, 0.14);
     --glass-shadow:
@@ -85,6 +96,9 @@
   --color-green-soft: var(--green-soft);
   --color-green-ink: var(--green-ink);
   --color-green-glow: var(--green-glow);
+  --color-red-glow: var(--red-glow);
+  --color-action: var(--action);
+  --color-action-hover: var(--action-hover);
   --color-red: var(--red);
   --color-red-soft: var(--red-soft);
   --color-yellow: var(--yellow);
@@ -166,6 +180,7 @@
   h2,
   h3 {
     font-family: var(--font-display);
+    font-weight: 700;
     line-height: 1.05;
     letter-spacing: -0.025em;
   }
