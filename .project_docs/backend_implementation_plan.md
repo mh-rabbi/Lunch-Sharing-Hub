@@ -151,7 +151,7 @@ Each phase ends with: endpoints visible + testable in Swagger, and the AGENTS.md
 #### 1.1 Database Connection Setup
 1. **Provision DB**
    - Local dev: Postgres 16 via Docker
-     `docker run -d --name lunchshare-db -e POSTGRES_USER=lunchshare -e POSTGRES_PASSWORD=lunchshare -e POSTGRES_DB=lunchshare -p 5432:5432 postgres:16`
+     `cd backend && docker compose up -d` (see `backend/docker-compose.yml`; data in volume `lunchshare-pgdata`)
    - Cloud (staging/prod): Neon project → database `lunchshare`, region closest to Render (e.g. Singapore). Copy **pooled** and **direct** connection strings.
 2. **Env vars** (`backend/.env`, never committed; `.env.example` committed with placeholders):
    ```env

@@ -1,0 +1,24 @@
+# Local dev database. Usage (from backend/): docker compose up -d
+# Credentials/port match DATABASE_URL and DIRECT_URL in .env.example.
+services:
+  db:
+    image: postgres:16
+    container_name: lunchshare-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: lunchshare
+      POSTGRES_PASSWORD: lunchshare
+      POSTGRES_DB: lunchshare
+    ports:
+      - '5432:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U lunchshare -d lunchshare']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
+    name: lunchshare-pgdata # reuses the existing volume, so current data is kept
