@@ -1,0 +1,41 @@
+import dayjs, { Dayjs } from 'dayjs';
+import timezone from 'dayjs/plugin/timezone';
+import utc from 'dayjs/plugin/utc';
+
+dayjs.extend(utc);
+dayjs.extend(timezone);
+
+/** All business dates and deadlines use this zone (UTC+6, no DST). */
+export const APP_TIMEZONE = 'Asia/Dhaka';
+
+export function dhakaNow(): Dayjs {
+  return dayjs().tz(APP_TIMEZONE);
+}
+
+/** Today's date in Dhaka as `YYYY-MM-DD`. */
+export function dhakaToday(now: Dayjs = dhakaNow()): string {
+  return now.format('YYYY-MM-DD');
+}
+
+/**
+ * True if `now` (Dhaka) is strictly before the `HH:mm` cutoff of the same day.
+ * Cutoff is exclusive: 11:59:59 < '12:00' is true, 12:00:00 is false.
+ */
+export function isBeforeCutoff(
+  cutoff: string,
+  now: Dayjs = dhakaNow(),
+): boolean {
+  const [h, m] = cutoff.split(':').map(Number);
+  const nowSeconds = now.hour() * 3600 + now.minute() * 60 + now.second();
+  return nowSeconds < h * 3600 + m * 60;
+}
+
+/** Converts `YYYY-MM-DD` to the Date value Prisma expects for a `@db.Date` column. */
+export function toDbDate(date: string): Date {
+  return new Date(`${date}T00:00:00.000Z`);
+}
+
+/** Converts a `@db.Date` value back to `YYYY-MM-DD`. */
+export function fromDbDate(date: Date): string {
+  return date.toISOString().slice(0, 10);
+}

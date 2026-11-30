@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+enum Role {
+  EMPLOYEE
+  ADMIN
+}
+
+enum MealStatus {
+  AVAILABLE
+  BOOKED
+  CANCELLED
+}
+
+enum BookingStatus {
+  CONFIRMED
+  CANCELLED
+}
+
+model Employee {
+  id                 String   @id @default(uuid()) @db.Uuid
+  enrollId           String   @unique @map("enroll_id")
+  name               String
+  email              String   @unique
+  passwordHash       String   @map("password_hash")
+  role               Role     @default(EMPLOYEE)
+  isActive           Boolean  @default(true) @map("is_active")
+  mustChangePassword Boolean  @default(true) @map("must_change_password")
+  tokenVersion       Int      @default(0) @map("token_version")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  ownedMeals   MealShare[]   @relation("MealOwner")
+  createdMeals MealShare[]   @relation("MealCreator")
+  bookings     MealBooking[] @relation("BookingBooker")
+  auditLogs    AuditLog[]
+  importBatches ImportBatch[]
+
+  @@map("employees")
+}
+
+model MealShare {
+  id        String     @id @default(uuid()) @db.Uuid
+  ownerId   String     @map("owner_id") @db.Uuid
+  createdBy String     @map("created_by") @db.Uuid
+  mealDate  DateTime   @map("meal_date") @db.Date
+  status    MealStatus @default(AVAILABLE)
+  createdAt DateTime   @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt DateTime   @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  owner    Employee      @relation("MealOwner", fields: [ownerId], references: [id])
+  creator  Employee      @relation("MealCreator", fields: [createdBy], references: [id])
+  bookings MealBooking[]
+
+  @@unique([ownerId, mealDate])
+  @@index([mealDate])
+  @@map("meal_shares")
+}
+
+model MealBooking {
+  id           String        @id @default(uuid()) @db.Uuid
+  mealShareId  String        @map("meal_share_id") @db.Uuid
+  bookedBy     String        @map("booked_by") @db.Uuid
+  mealDate     DateTime      @map("meal_date") @db.Date
+  status       BookingStatus @default(CONFIRMED)
+  bookedAt     DateTime      @default(now()) @map("booked_at") @db.Timestamptz(6)
+  cancelledAt  DateTime?     @map("cancelled_at") @db.Timestamptz(6)
+  cancelledBy  String?       @map("cancelled_by") @db.Uuid
+  cancelReason String?       @map("cancel_reason")
+
+  mealShare MealShare @relation(fields: [mealShareId], references: [id])
+  booker    Employee  @relation("BookingBooker", fields: [bookedBy], references: [id])
+
+  // Partial unique indexes (active bookings) are added manually in the init migration.
+  @@index([mealDate])
+  @@index([mealShareId])
+  @@map("meal_bookings")
+}
+
+model SystemSetting {
+  id           String   @id @default(uuid()) @db.Uuid
+  settingKey   String   @unique @map("setting_key")
+  settingValue String   @map("setting_value")
+  updatedAt    DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@map("system_settings")
+}
+
+model AuditLog {
+  id         String   @id @default(uuid()) @db.Uuid
+  actorId    String   @map("actor_id") @db.Uuid
+  action     String
+  entityType String   @map("entity_type")
+  entityId   String?  @map("entity_id") @db.Uuid
+  metadata   Json?
+  createdAt  DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  actor Employee @relation(fields: [actorId], references: [id])
+
+  @@index([createdAt])
+  @@index([action])
+  @@map("audit_logs")
+}
+
+model ImportBatch {
+  id             String   @id @default(uuid()) @db.Uuid
+  uploadedBy     String   @map("uploaded_by") @db.Uuid
+  fileName       String   @map("file_name")
+  totalRows      Int      @map("total_rows")
+  successfulRows Int      @map("successful_rows")
+  failedRows     Int      @map("failed_rows")
+  errors         Json?
+  createdAt      DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  uploader Employee @relation(fields: [uploadedBy], references: [id])
+
+  @@map("import_batches")
+}
