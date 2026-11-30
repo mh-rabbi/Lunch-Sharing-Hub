@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+/* =========================================================================
+   LunchShare design tokens (design.md §4–6). Raw values live on :root so the
+   dark theme can override them; @theme inline maps them to Tailwind utilities
+   (bg-forest, text-muted, border-line, font-display, rounded-card, …).
+   ========================================================================= */
+
+:root {
+  --forest: #0f3b2c;
+  --forest-2: #165240;
+  --ink: #1d2a25;
+  --muted: #5e6b64;
+  --paper: #f5f3ea;
+  --card: #fffdf7;
+  --line: #e3dfcf;
+  --lime: #c9f26b;
+  --orange: #ff8a3d;
+  --orange-soft: #ffe8d6;
+  --green: #22a06b;
+  --green-soft: #d8f3e6;
+  --red: #d64545;
+  --red-soft: #fbe0e0;
+
+  /* Pre-darkened text for badges/tickets (contrast) */
+  --orange-ink: #c2570c;
+  --green-ink: #157a4f;
+  /* Tinted ticket text on dark glass */
+  --orange-glow: #ffb27a;
+  --green-glow: #7be3b2;
+  /* Text on dark surfaces */
+  --on-dark: #f3f6ee;
+  --on-dark-muted: #bcd3c5;
+  /* Fixed dark surfaces */
+  --counter-bg: #07261b;
+  --footer-bg: #08271c;
+  /* Strength meter third step */
+  --yellow: #c9b800;
+
+  /* Glass (light) */
+  --glass: rgba(255, 253, 247, 0.58);
+  --glass-border: rgba(255, 255, 255, 0.65);
+  --glass-shadow:
+    0 8px 32px -8px rgba(15, 59, 44, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #0c1f18;
+    --card: #12291f;
+    --line: #23423a;
+    --ink: #eef2e8;
+    --muted: #9db0a5;
+    --orange-soft: #3a2616;
+    --green-soft: #133a2a;
+    --red-soft: #3b1a1a;
+
+    --glass: rgba(22, 60, 46, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.14);
+    --glass-shadow:
+      0 8px 32px -8px rgba(0, 0, 0, 0.5),
+      inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-forest: var(--forest);
+  --color-forest-2: var(--forest-2);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-paper: var(--paper);
+  --color-card: var(--card);
+  --color-line: var(--line);
+  --color-lime: var(--lime);
+  --color-orange: var(--orange);
+  --color-orange-soft: var(--orange-soft);
+  --color-orange-ink: var(--orange-ink);
+  --color-orange-glow: var(--orange-glow);
+  --color-green: var(--green);
+  --color-green-soft: var(--green-soft);
+  --color-green-ink: var(--green-ink);
+  --color-green-glow: var(--green-glow);
+  --color-red: var(--red);
+  --color-red-soft: var(--red-soft);
+  --color-yellow: var(--yellow);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-counter: var(--counter-bg);
+  --color-footer: var(--footer-bg);
+  --color-glass: var(--glass);
+  --color-glass-border: var(--glass-border);
+
+  /* Fonts come from next/font CSS variables (layout.tsx) */
+  --font-display: var(--font-bricolage), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+@theme {
+  /* Single major breakpoint (design §6): md = 880px */
+  --breakpoint-md: 55rem;
+
+  /* Radius scale (design §6) */
+  --radius-sm: 8px;
+  --radius-ticket: 14px;
+  --radius-card: 24px;
+  --radius-frame: 32px;
+
+  --shadow-glass: var(--glass-shadow);
+  --shadow-glass-dark:
+    0 12px 40px -12px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+
+  --animate-shimmer: shimmer 1.2s linear infinite;
+  --animate-pop: pop 0.4s ease-out backwards;
+
+  @keyframes shimmer {
+    to {
+      background-position: -200% 0;
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0);
+    }
+  }
+}
+
+/* ------------------------------------------------------------------ base */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font: 400 16px/1.55 var(--font-sans);
+    color: var(--ink);
+    background-color: var(--paper);
+    /* Colour blooms the glass blurs (design §4) */
+    background-image:
+      radial-gradient(
+        620px 420px at 88% 4%,
+        rgba(201, 242, 107, 0.5),
+        transparent 70%
+      ),
+      radial-gradient(
+        520px 520px at 4% 38%,
+        rgba(255, 138, 61, 0.24),
+        transparent 70%
+      ),
+      radial-gradient(
+        720px 520px at 92% 82%,
+        rgba(34, 160, 107, 0.28),
+        transparent 70%
+      );
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+  }
+
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+  }
+}
+
+/* ------------------------------------------------------------- utilities */
+
+/* Glass on light/paper surfaces */
+@utility glass {
+  background-color: var(--glass);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  backdrop-filter: blur(16px) saturate(160%);
+}
+
+/* Glass on dark sections (hero, counter, auth panel, product preview) */
+@utility glass-dark {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  box-shadow: var(--shadow-glass-dark);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  backdrop-filter: blur(18px) saturate(150%);
+}
+
+/* Colour blooms for dark sections (forest/counter backgrounds) */
+@utility bloom-dark {
+  background-image:
+    radial-gradient(
+      520px 380px at 80% 15%,
+      rgba(201, 242, 107, 0.28),
+      transparent 70%
+    ),
+    radial-gradient(
+      480px 420px at 10% 90%,
+      rgba(255, 138, 61, 0.26),
+      transparent 70%
+    ),
+    radial-gradient(
+      500px 400px at 60% 100%,
+      rgba(34, 160, 107, 0.35),
+      transparent 70%
+    );
+}
+
+/* Loading shimmer block (design §17) */
+@utility skeleton {
+  border-radius: 6px;
+  background-image: linear-gradient(
+    90deg,
+    var(--line),
+    var(--card),
+    var(--line)
+  );
+  background-size: 200% 100%;
+  animation: var(--animate-shimmer);
+}
+
+/* No backdrop-filter support: fall back to solid cards */
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  .glass {
+    background-color: var(--card);
+  }
+  .glass-dark {
+    background-color: var(--forest-2);
+  }
+}
+
+/* Reduced motion: content stays readable, nothing moves */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
