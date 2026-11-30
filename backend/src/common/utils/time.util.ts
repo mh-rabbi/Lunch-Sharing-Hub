@@ -48,6 +48,18 @@ export function toDbDate(date: string): Date {
   return new Date(`${date}T00:00:00.000Z`);
 }
 
+/** Instant when the given Dhaka calendar day starts (for timestamp range filters). */
+export function dhakaDayStart(date: string): Date {
+  return dayjs.tz(`${date} 00:00:00`, APP_TIMEZONE).toDate();
+}
+
+/** Formats an instant as Dhaka local `YYYY-MM-DD HH:mm:ss` (for CSV exports). */
+export function formatDhaka(value: Date | null | undefined): string {
+  return value
+    ? dayjs(value).tz(APP_TIMEZONE).format('YYYY-MM-DD HH:mm:ss')
+    : '';
+}
+
 /** True for a real calendar date in `YYYY-MM-DD` (rejects e.g. 2026-02-30). */
 export function isValidDate(value: unknown): value is string {
   if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) {

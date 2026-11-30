@@ -190,9 +190,4 @@ export function validateRows(
   });
 }
 
-/** Neutralizes spreadsheet formula injection (=, +, -, @) and quotes for CSV output. */
-export function csvCell(value: string | number): string {
-  let s = String(value);
-  if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
-  return /[",\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
-}
+export { csvCell } from '../../common/utils/csv';

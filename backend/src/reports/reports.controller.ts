@@ -1,6 +1,9 @@
-import { Controller, Get, UseGuards } from '@nestjs/common';
-import { ApiQuery, ApiSecurity, ApiTags } from '@nestjs/swagger';
+import { Controller, Get, Query, Res, UseGuards } from '@nestjs/common';
+import { ApiProduces, ApiQuery, ApiSecurity, ApiTags } from '@nestjs/swagger';
 import { Role } from '@prisma/client';
+import type { Response } from 'express';
+import { DailyReportService } from './daily-report.service';
+import { DailyReportDto, DailyReportQueryDto } from './dto/daily-report.dto';
 import {
   CurrentUser,
   Public,
@@ -37,6 +40,30 @@ export class AdminDashboardController {
   @Get()
   dashboard(): Promise<AdminDashboardDto> {
     return this.reports.adminDashboard();
+  }
+}
+
+@ApiTags('Admin · Reports')
+@Roles(Role.ADMIN)
+@Controller('admin/reports')
+export class AdminReportsController {
+  constructor(private readonly daily: DailyReportService) {}
+
+  /** Daily report: summary + every meal (owner → booker) + cancelled bookings. `format=csv` downloads. */
+  @Get('daily')
+  @ApiProduces('application/json', 'text/csv')
+  async dailyReport(
+    @Query() q: DailyReportQueryDto,
+    @Res({ passthrough: true }) res: Response,
+  ): Promise<DailyReportDto | string> {
+    const report = await this.daily.build(q.date);
+    if (q.format !== 'csv') return report;
+    res.setHeader('Content-Type', 'text/csv; charset=utf-8');
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename="lunchshare-daily-${report.date}.csv"`,
+    );
+    return this.daily.toCsv(report);
   }
 }
 

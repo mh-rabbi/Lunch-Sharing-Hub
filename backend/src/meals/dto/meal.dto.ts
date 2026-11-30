@@ -1,6 +1,14 @@
 import { BookingStatus, MealStatus } from '@prisma/client';
-import { IsEnum, IsOptional, IsUUID } from 'class-validator';
+import { Transform } from 'class-transformer';
+import {
+  IsEnum,
+  IsOptional,
+  IsString,
+  IsUUID,
+  MaxLength,
+} from 'class-validator';
 import { DateRangeQueryDto } from '../../common/dto/pagination.dto';
+import { toTrimmedString } from '../../common/utils/transforms';
 
 export class AdminShareMealDto {
   /** Employee whose meal is being shared (becomes the owner). */
@@ -12,6 +20,15 @@ export class MealHistoryQueryDto extends DateRangeQueryDto {
   @IsOptional()
   @IsEnum(MealStatus)
   status?: MealStatus;
+}
+
+export class AdminMealsQueryDto extends MealHistoryQueryDto {
+  /** Exact owner Enroll ID. */
+  @IsOptional()
+  @Transform(toTrimmedString)
+  @IsString()
+  @MaxLength(50)
+  ownerEnrollId?: string;
 }
 
 // ---- Response shapes ----

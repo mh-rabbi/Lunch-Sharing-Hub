@@ -10,6 +10,7 @@ import { dateRange, paginate } from '../common/dto/pagination.dto';
 import { AuthUser } from '../common/types/auth-user';
 import { isUniqueViolation } from '../common/utils/prisma-errors';
 import {
+  dhakaNow,
   dhakaToday,
   isBeforeCutoff,
   toDbDate,
@@ -17,6 +18,7 @@ import {
 import { PrismaService } from '../prisma/prisma.service';
 import { SettingsService } from '../settings/settings.service';
 import {
+  AdminMealsQueryDto,
   MealDetailDto,
   MealDto,
   MealHistoryQueryDto,
@@ -81,7 +83,12 @@ export class MealsService {
     try {
       return await this.prisma.$transaction(async (tx) => {
         const meal = await tx.mealShare.create({
-          data: { ownerId, createdBy: actor.id, mealDate },
+          data: {
+            ownerId,
+            createdBy: actor.id,
+            mealDate,
+            createdAt: dhakaNow().toDate(), // app clock, consistent with bookedAt
+          },
           include: MEAL_INCLUDE,
         });
         if (byAdmin) {
@@ -142,6 +149,14 @@ export class MealsService {
 
   history(q: MealHistoryQueryDto): Promise<MealListDto> {
     return this.list({}, q);
+  }
+
+  /** Admin view: all listings + filter by owner Enroll ID. */
+  adminList(q: AdminMealsQueryDto): Promise<MealListDto> {
+    return this.list(
+      q.ownerEnrollId ? { owner: { enrollId: q.ownerEnrollId } } : {},
+      q,
+    );
   }
 
   async findOne(id: string): Promise<MealDetailDto> {

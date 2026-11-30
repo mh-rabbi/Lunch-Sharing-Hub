@@ -21,6 +21,7 @@ import { PrismaService } from '../prisma/prisma.service';
 import { SettingsService } from '../settings/settings.service';
 import { BOOKING_INCLUDE, toBookingDto } from './booking.mapper';
 import {
+  AdminBookingsQueryDto,
   BookingDto,
   BookingHistoryQueryDto,
   BookingListDto,
@@ -204,6 +205,19 @@ export class BookingsService {
 
   history(q: BookingHistoryQueryDto): Promise<BookingListDto> {
     return this.list({}, q);
+  }
+
+  /** Admin view: all bookings + filter by booker / owner Enroll ID. */
+  adminList(q: AdminBookingsQueryDto): Promise<BookingListDto> {
+    return this.list(
+      {
+        ...(q.bookerEnrollId && { booker: { enrollId: q.bookerEnrollId } }),
+        ...(q.ownerEnrollId && {
+          mealShare: { owner: { enrollId: q.ownerEnrollId } },
+        }),
+      },
+      q,
+    );
   }
 
   // ---- helpers ----

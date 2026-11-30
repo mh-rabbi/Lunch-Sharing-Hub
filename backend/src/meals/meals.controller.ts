@@ -12,6 +12,7 @@ import { Role } from '@prisma/client';
 import { CurrentUser, Roles } from '../common/decorators/auth.decorators';
 import type { AuthUser } from '../common/types/auth-user';
 import {
+  AdminMealsQueryDto,
   AdminShareMealDto,
   MealDetailDto,
   MealDto,
@@ -65,6 +66,12 @@ export class MealsController {
 @Controller('admin/meals')
 export class AdminMealsController {
   constructor(private readonly meals: MealsService) {}
+
+  /** All meal records; filter by date range, status, owner Enroll ID. */
+  @Get()
+  list(@Query() q: AdminMealsQueryDto): Promise<MealListDto> {
+    return this.meals.adminList(q);
+  }
 
   /** List today's meal on behalf of an employee. The employee stays the owner. Audited. */
   @Post('share')

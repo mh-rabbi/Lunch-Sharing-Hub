@@ -33,6 +33,22 @@ export class BookingHistoryQueryDto extends DateRangeQueryDto {
   status?: BookingStatus;
 }
 
+export class AdminBookingsQueryDto extends BookingHistoryQueryDto {
+  /** Exact booker Enroll ID. */
+  @IsOptional()
+  @Transform(toTrimmedString)
+  @IsString()
+  @MaxLength(50)
+  bookerEnrollId?: string;
+
+  /** Exact meal owner Enroll ID. */
+  @IsOptional()
+  @Transform(toTrimmedString)
+  @IsString()
+  @MaxLength(50)
+  ownerEnrollId?: string;
+}
+
 // ---- Response shapes ----
 
 export class BookingMealDto {

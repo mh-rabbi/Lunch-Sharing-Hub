@@ -15,6 +15,7 @@ import { CurrentUser, Roles } from '../common/decorators/auth.decorators';
 import type { AuthUser } from '../common/types/auth-user';
 import { BookingsService } from './bookings.service';
 import {
+  AdminBookingsQueryDto,
   AdminCancelBookingDto,
   BookingDto,
   BookingHistoryQueryDto,
@@ -71,7 +72,13 @@ export class BookingsController {
 export class AdminBookingsController {
   constructor(private readonly bookings: BookingsService) {}
 
-  /** Admin resolution: cancel any active booking (ignores the noon cutoff). Reason required, audited. */
+  /** All booking records; filter by date range, status, booker / owner Enroll ID. */
+  @Get()
+  list(@Query() q: AdminBookingsQueryDto): Promise<BookingListDto> {
+    return this.bookings.adminList(q);
+  }
+
+  /** Admin resolution: cancel one of today's active bookings (ignores the noon cutoff). Reason required, audited. */
   @Post(':id/cancel')
   @HttpCode(HttpStatus.OK)
   cancel(
