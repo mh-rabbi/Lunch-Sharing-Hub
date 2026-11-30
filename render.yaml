@@ -1,0 +1,40 @@
+# Render Blueprint — LunchShare API (free tier).
+# Render dashboard → New → Blueprint → select this repo. Fill the `sync: false` values when prompted.
+services:
+  - type: web
+    name: lunchshare-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: backend
+    # NODE_ENV=production would skip devDependencies (Nest CLI, Prisma CLI) — include them for the build.
+    buildCommand: npm ci --include=dev && npm run build
+    # Free plan has no pre-deploy hook, so migrations run on start (idempotent).
+    startCommand: npx prisma migrate deploy && node dist/main
+    healthCheckPath: /api/v1/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL # Neon POOLED string (…-pooler…?sslmode=require&pgbouncer=true&connect_timeout=15)
+        sync: false
+      - key: DIRECT_URL # Neon DIRECT string (no -pooler) — used by migrations
+        sync: false
+      - key: CORS_ORIGIN
+        value: https://lunchshare.pages.dev
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: JWT_REFRESH_SECRET
+        generateValue: true
+      - key: JWT_ACCESS_TTL
+        value: 15m
+      - key: JWT_REFRESH_TTL
+        value: 7d
+      - key: DEFAULT_EMPLOYEE_PASSWORD
+        sync: false
+      - key: COUNTER_ACCESS_KEY
+        generateValue: true
+      - key: SWAGGER_ENABLED
+        value: "true"

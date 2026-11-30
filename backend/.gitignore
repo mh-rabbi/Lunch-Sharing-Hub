@@ -1,0 +1,20 @@
+# deps & build
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# logs / OS / IDE
+*.log
+.DS_Store
+.idea/
+.vscode/
+
+# DB backups (contain personal data)
+backups/
