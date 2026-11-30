@@ -6,7 +6,20 @@ import { usePathname } from "next/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { useAuth } from "@/lib/auth/AuthProvider";
 import { cn } from "@/lib/cn";
-import { activeHref, type NavItem } from "./nav";
+import {
+  activeHref,
+  ADMIN_NAV,
+  EMPLOYEE_NAV,
+  TO_ADMIN_APP,
+  TO_EMPLOYEE_APP,
+} from "./nav";
+
+// Nav config lives here (not in props) so server layouts can render the shell:
+// icon components are functions and can't cross the server/client boundary.
+const APPS = {
+  employee: { items: EMPLOYEE_NAV, crossLink: TO_ADMIN_APP },
+  admin: { items: ADMIN_NAV, crossLink: TO_EMPLOYEE_APP },
+};
 
 const linkCls =
   "flex min-h-10 items-center gap-2.5 rounded-xl px-3 py-2.5 font-medium text-on-dark-muted transition-colors hover:bg-forest-2 hover:text-white";
@@ -16,15 +29,13 @@ const linkCls =
  * Below 880px the sidebar becomes a wrapped top nav.
  */
 export function AppShell({
-  items,
-  crossLink,
+  app,
   children,
 }: {
-  items: NavItem[];
-  /** Link to the other app (admins only). */
-  crossLink?: NavItem;
+  app: keyof typeof APPS;
   children: React.ReactNode;
 }) {
+  const { items, crossLink } = APPS[app];
   const pathname = usePathname();
   const { user, logout } = useAuth();
   const active = activeHref(pathname, items);

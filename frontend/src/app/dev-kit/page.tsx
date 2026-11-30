@@ -8,7 +8,6 @@ import { MealTicket, MealTicketSkeleton } from "@/components/brand/MealTicket";
 import { StatGrid, StatTile } from "@/components/brand/StatTile";
 import { Calendar } from "@/components/calendar/Calendar";
 import { AppShell } from "@/components/shell/AppShell";
-import { EMPLOYEE_NAV } from "@/components/shell/nav";
 import { Badge, StatusBadge } from "@/components/ui/Badge";
 import { Button, buttonClass } from "@/components/ui/Button";
 import {
@@ -76,7 +75,7 @@ export default function DevKit() {
   const [page, setPage] = useState(1);
 
   return (
-    <AppShell items={EMPLOYEE_NAV}>
+    <AppShell app="employee">
       <div className="flex flex-wrap items-end justify-between gap-2.5">
         <div>
           <div className="text-[13px] text-muted">

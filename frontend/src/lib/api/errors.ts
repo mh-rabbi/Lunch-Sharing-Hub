@@ -73,3 +73,6 @@ export function errorMessage(error: unknown): string {
 /** Error code of a thrown value, if it came from the API. */
 export const errorCode = (error: unknown): string | undefined =>
   error instanceof ApiError ? error.code : undefined;
+
+/** UI copy for a specific error code. */
+export const messageFor = (code: string): string => MESSAGES[code] ?? FALLBACK;

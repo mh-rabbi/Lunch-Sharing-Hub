@@ -15,7 +15,7 @@ export function Logo({
     <>
       <span
         aria-hidden
-        className="grid size-7 place-items-center rounded-[9px_9px_9px_2px] bg-forest text-[15px] text-lime"
+        className="grid size-7 place-items-center rounded-[9px_9px_9px_2px] bg-forest text-[15px] text-lime ring-1 ring-white/20"
       >
         L
       </span>
