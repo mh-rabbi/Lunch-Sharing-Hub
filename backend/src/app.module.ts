@@ -10,6 +10,7 @@ import { RolesGuard } from './common/guards/roles.guard';
 import { validateEnv } from './config/env.validation';
 import { EmployeesModule } from './employees/employees.module';
 import { HealthModule } from './health/health.module';
+import { MealsModule } from './meals/meals.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SettingsModule } from './settings/settings.module';
 
@@ -24,6 +25,7 @@ import { SettingsModule } from './settings/settings.module';
     HealthModule,
     AuthModule,
     EmployeesModule,
+    MealsModule,
   ],
   providers: [
     // Global guard order matters: authenticate → password-change gate → roles.

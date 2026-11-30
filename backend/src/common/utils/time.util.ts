@@ -8,8 +8,21 @@ dayjs.extend(timezone);
 /** All business dates and deadlines use this zone (UTC+6, no DST). */
 export const APP_TIMEZONE = 'Asia/Dhaka';
 
+let fixedNow: Date | null = null;
+
+/**
+ * TEST ONLY: freeze business time (e.g. '2030-01-15T13:44:59+06:00'); pass null to reset.
+ * Disabled in production.
+ */
+export function setNowForTesting(value: string | Date | null): void {
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('setNowForTesting is not allowed in production');
+  }
+  fixedNow = value === null ? null : new Date(value);
+}
+
 export function dhakaNow(): Dayjs {
-  return dayjs().tz(APP_TIMEZONE);
+  return dayjs(fixedNow ?? undefined).tz(APP_TIMEZONE);
 }
 
 /** Today's date in Dhaka as `YYYY-MM-DD`. */
