@@ -34,6 +34,10 @@ export function setupSwagger(app: INestApplication) {
     .setVersion('1.0')
     .addBearerAuth()
     .addSecurityRequirements('bearer') // all routes; public ones simply ignore the token
+    .addApiKey(
+      { type: 'apiKey', in: 'header', name: 'x-counter-key' },
+      'counter-key',
+    )
     .build();
   const document = SwaggerModule.createDocument(app, config);
   SwaggerModule.setup('api/docs', app, document, {

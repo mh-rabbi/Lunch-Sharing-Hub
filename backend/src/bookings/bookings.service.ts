@@ -162,13 +162,19 @@ export class BookingsService {
     return this.findDto(id);
   }
 
-  /** Admin resolution: cancels any active booking regardless of the cutoff. Audited. */
+  /** Admin resolution: cancels any of today's active bookings regardless of the noon cutoff. Audited. */
   async cancelByAdmin(
     admin: AuthUser,
     id: string,
     reason: string,
   ): Promise<BookingDto> {
     const booking = await this.findOrThrow(id);
+    if (fromDbDate(booking.mealDate) !== dhakaToday()) {
+      throw new BadRequestException({
+        code: 'BOOKING_NOT_TODAY',
+        message: "Only today's bookings can be cancelled.",
+      });
+    }
     await this.cancel(booking, admin.id, reason, async (tx) => {
       await this.audit.log(
         {

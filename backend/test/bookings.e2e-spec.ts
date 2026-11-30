@@ -325,6 +325,23 @@ describe('Booking engine (e2e)', () => {
         .send({ reason: 'again' })
         .expect(400);
     });
+
+    it("admin cannot cancel a past day's booking", async () => {
+      at('2031-06-03', '10:00:00');
+      const owner = await user();
+      const booker = await user();
+      const meal = await share(owner.auth);
+      const booking = (await book(booker.auth, meal.id).expect(201)).body;
+
+      at('2031-06-04', '10:00:00');
+      const res = await http()
+        .post(`/api/v1/admin/bookings/${booking.id}/cancel`)
+        .set(adminAuth)
+        .send({ reason: 'Too late' })
+        .expect(400);
+      expect(res.body.code).toBe('BOOKING_NOT_TODAY');
+      expect(await mealStatus(meal.id)).toBe('BOOKED');
+    });
   });
 
   describe('listing bookings', () => {

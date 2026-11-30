@@ -1,9 +1,7 @@
 import { Type } from 'class-transformer';
-import { IsInt, IsOptional, Matches, Max, Min } from 'class-validator';
+import { IsInt, IsOptional, Max, Min } from 'class-validator';
 import { toDbDate } from '../utils/time.util';
-
-export const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-const DATE_MESSAGE = 'must be a date in YYYY-MM-DD format';
+import { IsDateOnly } from '../validators/is-date-only';
 
 export class PaginationQueryDto {
   @IsOptional()
@@ -23,12 +21,12 @@ export class PaginationQueryDto {
 export class DateRangeQueryDto extends PaginationQueryDto {
   /** Inclusive start date. @example "2026-11-01" */
   @IsOptional()
-  @Matches(DATE_REGEX, { message: `from ${DATE_MESSAGE}` })
+  @IsDateOnly()
   from?: string;
 
   /** Inclusive end date. @example "2026-11-30" */
   @IsOptional()
-  @Matches(DATE_REGEX, { message: `to ${DATE_MESSAGE}` })
+  @IsDateOnly()
   to?: string;
 }
 
