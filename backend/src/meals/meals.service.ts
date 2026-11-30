@@ -6,7 +6,7 @@ import {
 } from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { AuditService } from '../audit/audit.service';
-import { paginate } from '../common/dto/pagination.dto';
+import { dateRange, paginate } from '../common/dto/pagination.dto';
 import { AuthUser } from '../common/types/auth-user';
 import { isUniqueViolation } from '../common/utils/prisma-errors';
 import {
@@ -165,12 +165,7 @@ export class MealsService {
     const where: Prisma.MealShareWhereInput = {
       ...base,
       ...(q.status && { status: q.status }),
-      ...((q.from || q.to) && {
-        mealDate: {
-          ...(q.from && { gte: toDbDate(q.from) }),
-          ...(q.to && { lte: toDbDate(q.to) }),
-        },
-      }),
+      mealDate: dateRange(q),
     };
     const [rows, total] = await this.prisma.$transaction([
       this.prisma.mealShare.findMany({

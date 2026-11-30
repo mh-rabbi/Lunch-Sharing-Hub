@@ -1,9 +1,6 @@
 import { BookingStatus, MealStatus } from '@prisma/client';
-import { IsEnum, IsOptional, IsUUID, Matches } from 'class-validator';
-import { PaginationQueryDto } from '../../common/dto/pagination.dto';
-
-const DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
-const DATE_MESSAGE = 'must be a date in YYYY-MM-DD format';
+import { IsEnum, IsOptional, IsUUID } from 'class-validator';
+import { DateRangeQueryDto } from '../../common/dto/pagination.dto';
 
 export class AdminShareMealDto {
   /** Employee whose meal is being shared (becomes the owner). */
@@ -11,17 +8,7 @@ export class AdminShareMealDto {
   ownerId!: string;
 }
 
-export class MealHistoryQueryDto extends PaginationQueryDto {
-  /** Inclusive start date. @example "2026-11-01" */
-  @IsOptional()
-  @Matches(DATE_REGEX, { message: `from ${DATE_MESSAGE}` })
-  from?: string;
-
-  /** Inclusive end date. @example "2026-11-30" */
-  @IsOptional()
-  @Matches(DATE_REGEX, { message: `to ${DATE_MESSAGE}` })
-  to?: string;
-
+export class MealHistoryQueryDto extends DateRangeQueryDto {
   @IsOptional()
   @IsEnum(MealStatus)
   status?: MealStatus;
