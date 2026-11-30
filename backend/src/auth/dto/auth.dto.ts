@@ -5,13 +5,11 @@ import {
   PASSWORD_REGEX,
   PASSWORD_RULE_MESSAGE,
 } from '../../common/utils/password.util';
-
-const trim = ({ value }: { value: unknown }) =>
-  typeof value === 'string' ? value.trim() : value;
+import { toTrimmedString } from '../../common/utils/transforms';
 
 export class LoginDto {
-  /** @example "1025" */
-  @Transform(trim)
+  /** Accepts "1025" or 1025. @example "1025" */
+  @Transform(toTrimmedString)
   @IsString()
   @IsNotEmpty()
   @MaxLength(50)

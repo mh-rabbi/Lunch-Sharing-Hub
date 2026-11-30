@@ -2,6 +2,7 @@ import { INestApplication, ModuleMetadata } from '@nestjs/common';
 import { Test } from '@nestjs/testing';
 import { ThrottlerGuard } from '@nestjs/throttler';
 import { Employee, Role } from '@prisma/client';
+import { randomBytes, randomInt } from 'crypto';
 import request from 'supertest';
 import { App } from 'supertest/types';
 import { AppModule } from '../src/app.module';
@@ -31,7 +32,19 @@ export async function createTestApp(
   return { app, prisma: app.get(PrismaService) };
 }
 
-let seq = 0;
+/**
+ * Unique enroll-ID-safe value (≤ 20 chars). Random, so suites sharing one
+ * worker process and one DB never collide.
+ */
+export function uniqueId(prefix = 'T'): string {
+  return `${prefix}${randomBytes(6).toString('hex')}`;
+}
+
+/** Numeric-only unique ID (for "enrollId as number" cases). */
+export function uniqueNumericId(): number {
+  return 1_000_000_000 + randomInt(0, 999_999_999);
+}
+
 /** Creates an employee with a unique enroll ID. */
 export async function createEmployee(
   prisma: PrismaService,
@@ -39,8 +52,7 @@ export async function createEmployee(
     password?: string;
   } = {},
 ) {
-  seq += 1;
-  const enrollId = `T${process.pid}${seq}`;
+  const enrollId = uniqueId();
   return prisma.employee.create({
     data: {
       enrollId,

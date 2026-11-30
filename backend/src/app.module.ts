@@ -8,6 +8,7 @@ import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { MustChangePasswordGuard } from './common/guards/must-change-password.guard';
 import { RolesGuard } from './common/guards/roles.guard';
 import { validateEnv } from './config/env.validation';
+import { EmployeesModule } from './employees/employees.module';
 import { HealthModule } from './health/health.module';
 import { PrismaModule } from './prisma/prisma.module';
 import { SettingsModule } from './settings/settings.module';
@@ -22,6 +23,7 @@ import { SettingsModule } from './settings/settings.module';
     SettingsModule,
     HealthModule,
     AuthModule,
+    EmployeesModule,
   ],
   providers: [
     // Global guard order matters: authenticate → password-change gate → roles.
