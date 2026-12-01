@@ -102,3 +102,12 @@ export function daysInMonth(month: string): number {
   const [y, m] = month.split("-").map(Number);
   return new Date(Date.UTC(y, m, 0)).getUTCDate();
 }
+
+const isoDateFmt = new Intl.DateTimeFormat("en-CA", {
+  timeZone: TZ,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+/** Today's Dhaka date 'YYYY-MM-DD'. Display only (calendar highlight); never for deadlines. */
+export const dhakaToday = (now: Date = new Date()) => isoDateFmt.format(now);
