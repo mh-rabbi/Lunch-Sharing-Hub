@@ -4,6 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useState } from "react";
 import { Toaster } from "sonner";
 import { ApiError } from "@/lib/api/client";
+import { SlowServerBanner } from "@/components/ui/SlowServerBanner";
 import { AuthProvider } from "@/lib/auth/AuthProvider";
 
 function makeQueryClient() {
@@ -31,6 +32,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>{children}</AuthProvider>
+      <SlowServerBanner />
       {/* Bottom-centre forest pill (design §7). Sonner renders an aria-live region. */}
       <Toaster
         position="bottom-center"

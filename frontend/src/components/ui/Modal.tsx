@@ -1,11 +1,14 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
+import { useRef } from "react";
 import { cn } from "@/lib/cn";
 
 /**
  * Centred glass card over a blurred forest scrim (design §7).
- * Radix handles focus trap, Esc, click-outside and focus return.
+ * Radix handles focus trap, Esc and click-outside. Radix only returns focus to
+ * a <Dialog.Trigger>; our modals open from plain buttons, so we remember the
+ * focused element on open and restore it on close (design §19).
  * Overlay and content are siblings so blurs are never nested.
  */
 export function Modal({
@@ -23,12 +26,22 @@ export function Modal({
   children: React.ReactNode;
   className?: string;
 }) {
+  const returnTo = useRef<HTMLElement | null>(null);
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-60 bg-[rgba(10,30,22,.55)] backdrop-blur-[8px]" />
         <Dialog.Content
           {...(description ? {} : { "aria-describedby": undefined })}
+          onOpenAutoFocus={() => {
+            // Runs before Radix moves focus inside: this is the opener.
+            returnTo.current = document.activeElement as HTMLElement | null;
+          }}
+          onCloseAutoFocus={(e) => {
+            e.preventDefault();
+            const el = returnTo.current;
+            if (el?.isConnected) el.focus();
+          }}
           className={cn(
             "fixed top-1/2 left-1/2 z-60 max-h-[calc(100dvh-40px)] w-[calc(100vw-40px)] max-w-[460px] -translate-1/2 overflow-y-auto rounded-card glass p-6",
             className,

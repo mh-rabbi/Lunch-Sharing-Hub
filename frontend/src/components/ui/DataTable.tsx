@@ -33,7 +33,7 @@ export function DataTable<T>({
   return (
     <div
       className={cn(
-        "overflow-x-auto rounded-card border border-line bg-card p-2 shadow-glass",
+        "relative overflow-x-auto rounded-card border border-line bg-card p-2 shadow-glass",
         className,
       )}
     >

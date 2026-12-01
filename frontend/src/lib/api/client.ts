@@ -1,5 +1,6 @@
 import { tokenStore } from "@/lib/auth/token-store";
 import type { Tokens } from "@/types/api";
+import { trackRequest } from "./slow";
 
 export const API_URL = (
   process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:3000/api/v1"
@@ -86,12 +87,14 @@ async function send(path: string, opts: RequestOptions): Promise<Response> {
   if (token) headers.Authorization = `Bearer ${token}`;
 
   try {
-    return await fetch(buildUrl(path, opts.query), {
-      method: opts.method ?? "GET",
-      headers,
-      body,
-      signal: opts.signal,
-    });
+    return await trackRequest(
+      fetch(buildUrl(path, opts.query), {
+        method: opts.method ?? "GET",
+        headers,
+        body,
+        signal: opts.signal,
+      }),
+    );
   } catch (e) {
     if (e instanceof DOMException && e.name === "AbortError") throw e;
     throw new ApiError(0, "NETWORK_ERROR");

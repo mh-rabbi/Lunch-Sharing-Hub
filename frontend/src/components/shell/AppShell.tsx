@@ -43,6 +43,12 @@ export function AppShell({
 
   return (
     <div className="grid min-h-dvh md:grid-cols-[240px_1fr]">
+      <a
+        href="#main"
+        className="sr-only z-70 rounded-full bg-lime px-4 py-2 font-bold text-forest focus:not-sr-only focus:fixed focus:top-3 focus:left-3"
+      >
+        Skip to content
+      </a>
       <aside className="flex flex-row flex-wrap gap-1 bg-[linear-gradient(180deg,rgba(15,59,44,.96),rgba(22,82,64,.92))] p-3 text-white md:sticky md:top-0 md:h-dvh md:flex-col md:flex-nowrap md:px-4 md:py-[22px]">
         <Logo href={items[0].href} className="mb-6 hidden px-2 md:flex" />
         <nav aria-label="Main" className="contents">
