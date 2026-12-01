@@ -75,7 +75,7 @@ export function DropZone({
         <p
           id={`${id}-error`}
           role="alert"
-          className="mt-1.5 text-[13px] text-red"
+          className="mt-1.5 text-[13px] text-red-ink"
         >
           {error}
         </p>

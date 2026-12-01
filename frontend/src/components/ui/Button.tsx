@@ -10,7 +10,7 @@ const VARIANTS: Record<ButtonVariant, string> = {
   // Primary action on light surfaces.
   forest: "bg-action text-white enabled:hover:bg-action-hover",
   ghost: "border-current bg-transparent text-inherit enabled:hover:bg-ink/5",
-  danger: "bg-red-soft text-red enabled:hover:brightness-95",
+  danger: "bg-red-soft text-red-ink enabled:hover:brightness-95",
 };
 
 const SIZES: Record<ButtonSize, string> = {

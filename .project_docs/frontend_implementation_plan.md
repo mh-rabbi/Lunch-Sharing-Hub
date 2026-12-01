@@ -15,7 +15,7 @@
 | Primitives | `@radix-ui/react-dialog` (focus trap, Esc) and `sonner` (toasts, aria-live), used directly (no shadcn CLI). Everything else hand-built from tokens |
 | Server state | TanStack Query v5 (`refetchInterval` polling) |
 | Forms | React Hook Form + Zod |
-| Motion | GSAP + `@gsap/react` + ScrollTrigger, landing route only (dynamic import) |
+| Motion | GSAP + ScrollTrigger, landing route only (dynamic import, `gsap.context`/`matchMedia` cleanup); CSS keyframes for hero entrance and floating tickets |
 | Icons | `lucide-react` |
 | Dates | `Intl.DateTimeFormat` with `timeZone: 'Asia/Dhaka'` (no date library) |
 | Tests | Vitest + Testing Library for `lib/` and key components |
@@ -155,7 +155,7 @@ Build from prototype CSS, with each component checked visually on a temporary `/
 
 ### Phase F7 — Landing (1 day)
 - Static sections per design §8: fixed nav (glass after 40px), Hero (canvas crumbs, 3 floating tickets, top one flips every 3.2 s), Problem (pinned 4 beats + chat; emoji removed from copy), Solution SVG, How it works (3 cards + flow strip), Product preview (DashboardMock with static sample data), Activity calendar (static November sample), Final CTA, Footer.
-- One client component loads GSAP dynamically (`useGSAP` with cleanup). `ScrollTrigger.matchMedia`: no pin below 880px, nothing under reduced motion. Canvas pauses when the hero is offscreen or the tab is hidden.
+- GSAP loads dynamically (`lib/motion.ts` → `loadGsap()`), with `gsap.matchMedia` cleanup: no pin below 880px, nothing under reduced motion. Hero entrance and ticket bobbing are CSS keyframes. Canvas pauses when the hero is offscreen or the tab is hidden.
 - Signed-in visitors still see the landing page; "Sign in" goes to their app if a session exists.
 
 **Done:** Lighthouse performance ≥ 90 on mobile, reduced motion fully readable, no layout shift from fonts.

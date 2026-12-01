@@ -6,7 +6,7 @@ export type BadgeTone = "available" | "booked" | "cancelled" | "neutral";
 const TONES: Record<BadgeTone, string> = {
   available: "bg-orange-soft text-orange-ink",
   booked: "bg-green-soft text-green-ink",
-  cancelled: "bg-red-soft text-red",
+  cancelled: "bg-red-soft text-red-ink",
   neutral: "bg-line text-muted",
 };
 

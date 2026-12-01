@@ -99,7 +99,7 @@ export default function BulkUploadPage() {
             <StatTile
               value={state.preview.failedRows}
               label="Failed"
-              valueClassName="text-red"
+              valueClassName="text-red-ink"
             />
             <StatTile value={state.preview.duplicateRows} label="Duplicate" />
           </StatGrid>

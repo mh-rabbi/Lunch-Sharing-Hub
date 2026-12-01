@@ -42,7 +42,7 @@ export function Field({
         </label>
         {children}
         {error && (
-          <p id={errorId} className="mt-1.5 text-[13px] text-red">
+          <p id={errorId} className="mt-1.5 text-[13px] text-red-ink">
             {error}
           </p>
         )}

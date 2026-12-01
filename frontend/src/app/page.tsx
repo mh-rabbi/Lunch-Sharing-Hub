@@ -1,19 +1,37 @@
-// Placeholder home. Replaced by the landing page in Phase F7.
-import Link from "next/link";
-import { buttonClass } from "@/components/ui/Button";
+import type { Metadata } from "next";
+import { LandingMotion } from "@/components/landing/LandingMotion";
+import { LandingNav } from "@/components/landing/LandingNav";
+import { ProblemStory } from "@/components/landing/ProblemStory";
+import {
+  ActivityCalendar,
+  FinalCta,
+  Footer,
+  Hero,
+  HowItWorks,
+  ProductPreview,
+  Solution,
+} from "@/components/landing/Sections";
 
-export default function Home() {
+export const metadata: Metadata = {
+  title: { absolute: "Neoscoder LunchShare — share your unused office meal" },
+};
+
+/** Public landing (design §8). Static HTML; motion is progressive enhancement. */
+export default function LandingPage() {
   return (
-    <main className="mx-auto grid min-h-dvh max-w-[1140px] place-content-center gap-6 px-6">
-      <h1 className="text-[clamp(44px,7vw,92px)] font-extrabold">
-        Good food should never go to waste.
-      </h1>
-      <Link
-        href="/login"
-        className={buttonClass("forest", "md", "justify-self-start")}
-      >
-        Sign in to LunchShare
-      </Link>
-    </main>
+    <>
+      <LandingNav />
+      <main>
+        <Hero />
+        <ProblemStory />
+        <Solution />
+        <HowItWorks />
+        <ProductPreview />
+        <ActivityCalendar />
+        <FinalCta />
+      </main>
+      <Footer />
+      <LandingMotion />
+    </>
   );
 }

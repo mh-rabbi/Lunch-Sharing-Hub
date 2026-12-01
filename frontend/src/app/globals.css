@@ -23,8 +23,10 @@
   --red-soft: #fbe0e0;
 
   /* Pre-darkened text for badges/tickets (contrast) */
-  --orange-ink: #c2570c;
-  --green-ink: #157a4f;
+  /* Darkened from the design's #C2570C / #157A4F to reach WCAG AA 4.5:1 on soft fills */
+  --orange-ink: #a84a0a;
+  --green-ink: #137049;
+  --red-ink: #b83232;
   /* Tinted ticket text on dark glass */
   --orange-glow: #ffb27a;
   --green-glow: #7be3b2;
@@ -66,6 +68,7 @@
     /* Not in the prototype: keep badge/ID text and actions readable on dark */
     --orange-ink: #ffb27a;
     --green-ink: #7be3b2;
+    --red-ink: #ff9b9b;
     --action: #1e6a50;
     --action-hover: #237a5d;
 
@@ -95,6 +98,7 @@
   --color-green: var(--green);
   --color-green-soft: var(--green-soft);
   --color-green-ink: var(--green-ink);
+  --color-red-ink: var(--red-ink);
   --color-green-glow: var(--green-glow);
   --color-red-glow: var(--red-glow);
   --color-action: var(--action);
@@ -141,6 +145,28 @@
   @keyframes pop {
     from {
       transform: scale(0);
+    }
+  }
+
+  /* Landing (design §9): hero entrance (≈ power3.out) and floating tickets */
+  --animate-rise: rise 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  --animate-rise-y: rise-y 0.8s cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
+  --animate-bob: bob 3s ease-in-out infinite alternate;
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+  }
+  /* No opacity: the hero h1 is the LCP element and must paint immediately */
+  @keyframes rise-y {
+    from {
+      transform: translateY(30px);
+    }
+  }
+  @keyframes bob {
+    to {
+      transform: translateY(var(--bob, -14px));
     }
   }
 }

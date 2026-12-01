@@ -19,7 +19,11 @@ const STUB: Record<TicketStatus, { bg: string; light: string; dark: string }> =
       light: "text-green-ink",
       dark: "text-green-glow",
     },
-    CANCELLED: { bg: "bg-red/16", light: "text-red", dark: "text-red-glow" },
+    CANCELLED: {
+      bg: "bg-red/16",
+      light: "text-red-ink",
+      dark: "text-red-glow",
+    },
   };
 
 export interface MealTicketProps {
@@ -45,6 +49,7 @@ export interface MealTicketProps {
   /** "dark" on forest surfaces (hero, product preview). */
   variant?: "light" | "dark";
   className?: string;
+  style?: React.CSSProperties;
 }
 
 /** The signature perforated meal ticket (design §7). */
@@ -61,6 +66,7 @@ export function MealTicket({
   mine = false,
   variant = "light",
   className,
+  style,
 }: MealTicketProps) {
   const dark = variant === "dark";
   const stub = STUB[status];
@@ -81,6 +87,7 @@ export function MealTicket({
   return (
     <article
       aria-label={`Meal of ${owner.enrollId} ${owner.name}`}
+      style={style}
       className={cn(
         "relative flex overflow-hidden rounded-ticket",
         dark ? "glass-dark text-on-dark" : "glass",
