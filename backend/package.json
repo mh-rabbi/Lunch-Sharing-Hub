@@ -27,6 +27,8 @@
     "db:backup": "./scripts/db-backup.sh"
   },
   "dependencies": {
+    "@neon/config": "^1.18.2",
+    "@neon/env": "^2.1.31",
     "@nestjs/common": "^11.0.1",
     "@nestjs/config": "^4.0.4",
     "@nestjs/core": "^11.0.1",

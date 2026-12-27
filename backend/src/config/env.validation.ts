@@ -28,7 +28,7 @@ class EnvironmentVariables {
 
   @IsString()
   @IsNotEmpty()
-  DIRECT_URL!: string;
+  DATABASE_URL_UNPOOLED!: string;
 
   @IsString()
   @MinLength(32)

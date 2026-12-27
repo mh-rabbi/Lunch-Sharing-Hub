@@ -20,7 +20,7 @@ services:
         value: production
       - key: DATABASE_URL # Neon POOLED string (…-pooler…?sslmode=require&pgbouncer=true&connect_timeout=15)
         sync: false
-      - key: DIRECT_URL # Neon DIRECT string (no -pooler) — used by migrations
+      - key: DATABASE_URL_UNPOOLED # Neon DIRECT string (no -pooler) — used by Prisma migrations (`neon env pull` name)
         sync: false
       - key: CORS_ORIGIN
         value: https://lunchshare.pages.dev
